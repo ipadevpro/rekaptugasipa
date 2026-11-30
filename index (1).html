@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekap Tugas IPA</title>
+<meta name="description" content="Rekap pengumpulan tugas IPA kelas VII semester 1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, for 12-year-olds and their teacher: clear, friendly, no clutter
+   IDEA a "kartu kendali tugas": the stamped checklist card a teacher keeps per class
+   PICTURE the class grid itself: names down, tasks across, blue ink stamps for done, red rings for missing
+   COLOUR white paper, ballpoint blue #2346d8 header field, stamp red #e0243a for missing, grey for not yet graded
+   TYPE Lexend 800 titles + Lexend text (built for easy reading)
+   LAYOUT blue band with title, class tabs and name search; personal result card; then the grid, sticky name column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1220);--ink:light-dark(#141a33,#eef0fa);--soft:light-dark(#5b6280,#a9afc8);--line:light-dark(#e3e6f0,#2a2f47);--blue:light-dark(#2346d8,#7d95ff);--band:#2346d8;--red:light-dark(#e0243a,#ff6b7c);--grey:light-dark(#eef0f5,#1d2236);--card:light-dark(#f5f7ff,#171b2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{background:var(--band);color:#fff}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+.sub{margin:0;color:#dfe5ff;max-width:62ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tab{font:700 16px Lexend,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.tab[aria-pressed=true]{background:#fff;color:var(--band)}
+.tab:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.find{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.find label{font-weight:500}
+#q{font:16px Lexend,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid #fff;width:min(100%,360px);background:#fff;color:#141a33}
+.chip{font:500 15px Lexend,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid #ffffff99;background:transparent;color:#fff;cursor:pointer}
+.chip[aria-pressed=true]{background:#ffffff22;border-color:#fff}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-bottom:18px}
+.fg{border-top:3px solid var(--ink);padding-top:8px}
+.fg b{display:block;font-size:clamp(28px,4vw,38px);font-weight:800;line-height:1.1}
+.fg span{color:var(--soft);font-size:14px}
+.me{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:18px}
+.me h2{font-size:20px;margin:0 0 6px;line-height:1.25}
+.me p{margin:4px 0}
+.me .miss{color:var(--red);font-weight:700}
+.me .ok{color:var(--blue);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--soft);margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center}
+thead th{position:sticky;top:0;background:var(--bg);font-size:13px;font-weight:500;vertical-align:bottom;width:96px;min-width:96px;line-height:1.25}
+thead th small{display:block;color:var(--soft);font-size:13px}
+thead th.pend{color:var(--soft);background:var(--grey)}
+td.pc{background:color-mix(in srgb,var(--grey) 45%,transparent)}
+th.nm,td.nm{position:sticky;left:0;background:var(--bg);text-align:left;z-index:1;width:min(46vw,250px);min-width:150px;max-width:250px;padding-left:14px;border-right:1px solid var(--line)}
+thead th.nm{z-index:2;font-size:14px;vertical-align:bottom}
+td.nm{font-size:15px;line-height:1.3}
+td.nm .no{color:var(--soft);font-size:13px;margin-right:6px;font-variant-numeric:tabular-nums}
+th.sum,td.sum{font-weight:700;white-space:nowrap;min-width:64px;width:64px;font-variant-numeric:tabular-nums;border-right:1px solid var(--line)}
+tr.hit td{background:var(--card)}
+tr.hit td.nm{font-weight:700}
+i.s{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;font-style:normal;font-size:14px;font-weight:800}
+i.d{background:var(--blue);color:#fff;transform:rotate(-8deg)}
+i.m{width:auto;padding:0 9px;border-radius:999px;border:2.5px solid var(--red);color:var(--red);font-size:12px;font-weight:700}
+i.p{background:var(--grey);color:var(--soft)}
+.count{display:block;font-size:13px;color:var(--soft);margin-top:2px;font-variant-numeric:tabular-nums}
+.empty{padding:24px;text-align:center;color:var(--soft)}
+.wa{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:10px;background:#1fa855;color:#fff;font:700 15px Lexend,sans-serif;text-decoration:none;margin-top:10px}
+.wa:hover{background:#178a45}.wa:focus-visible{outline:3px solid #ffd84d;outline-offset:2px}
+.wa svg{width:20px;height:20px;flex:none}
+.top .wa{margin-top:0}
+.foot{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:18px}
+.note{color:var(--soft);font-size:14px;margin-top:14px;max-width:80ch}
+@media(prefers-reduced-motion:no-preference){tr.hit td{transition:background .3s}}
+@media(max-width:600px){thead th{width:78px;min-width:78px;font-size:13px}td.nm{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>Rekap tugas IPA semester 1</h1>
+<p class="sub">Cek tugas yang sudah dan belum kamu kumpulkan sebelum ASAS. Pilih kelasmu, lalu ketik namamu.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Pilih kelas"></div>
+<div class="find">
+<label for="q">Cari nama</label>
+<input id="q" type="search" placeholder="contoh: Alya" autocomplete="off">
+<button class="chip" id="only" aria-pressed="false" type="button">Tampilkan yang belum lengkap</button>
+<a class="wa" id="waTop" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Hubungi Pak Devi</a>
+</div>
+</div></header>
+<main class="band"><div class="wrap">
+<div class="figs" id="figs"></div>
+<div id="me"></div>
+<p class="legend"><span><i class="s d">✓</i>sudah dikumpulkan</span><span><i class="s m">belum</i>belum dikumpulkan</span><span><i class="s p">–</i>nilai belum dimasukkan guru</span></p>
+<div class="scroll"><table id="grid"></table></div>
+<p class="note">Kolom abu-abu artinya nilainya belum dimasukkan ke KelasGuru, jadi belum bisa dicek di sini. Kalau menurutmu ada yang salah, misalnya sudah mengumpulkan tapi tertulis belum, hubungi Pak Devi lewat WhatsApp 0858-6298-2928. Data per 30 November 2026.</p>
+</div></main>
+<script>
+{
+const D=[{"k":"VII F","t":[{"d":"2026-10-21","n":"Misi Piksel Rahasia","p":0},{"d":"2026-11-27","n":"LKS Bab 4","p":0},{"d":"2026-08-13","n":"Quest Sheet: Navigator Sains","p":1},{"d":"2026-08-13","n":"Quest Sheet: Penyelamat Lab IPA","p":1},{"d":"2026-09-29","n":"ASTS Semester 1","p":1},{"d":"2026-10-02","n":"LKS ASTS","p":1},{"d":"2026-10-02","n":"LKS Bab 1","p":1},{"d":"2026-10-02","n":"LKS Bab 2","p":1},{"d":"2026-10-12","n":"Misi Kalor 1","p":1},{"d":"2026-11-09","n":"Misi Speed","p":1},{"d":"2026-11-26","n":"Quiz Bab 4","p":1}],"s":[{"n":"Adrian Farhandika","d":"11---------"},{"n":"Aidan Arief Alghifar","d":"11---------"},{"n":"Althaf Putra Wahyudi","d":"11---------"},{"n":"Ardya Agustian Adhitama","d":"11---------"},{"n":"Arila Eqiena","d":"11---------"},{"n":"Arshiya Audrey Humaira Bilqis","d":"01---------"},{"n":"Azka Khairan Adjani","d":"11---------"},{"n":"Cello Atharizz","d":"00---------"},{"n":"Cello Atharizz (akun 2)","d":"01---------"},{"n":"Fadya Firsya Ramadhani","d":"11---------"},{"n":"Faeyza Haikal Abadi","d":"11---------"},{"n":"Fairel Athariz Calief","d":"01---------"},{"n":"Fakhira Afiqah Rofiq","d":"10---------"},{"n":"Fathan Al Maisan Zhafar","d":"11---------"},{"n":"Filzian Athar Firmansyah","d":"11---------"},{"n":"Jihan Zhahira","d":"11---------"},{"n":"Kengne Jason Galiano","d":"01---------"},{"n":"Kim Ifandy Haufanza","d":"11---------"},{"n":"Makayla Lubina Riqwani","d":"01---------"},{"n":"Malik Aryasatya Sukma","d":"01---------"},{"n":"Mayza Al Abyaz Hafiyyan Wangga","d":"11---------"},{"n":"Mochamad Dzaki Andrian","d":"01---------"},{"n":"Mochamad Zeraun Faeyza","d":"01---------"},{"n":"Muhammad Azfer Aurellio Rabbani","d":"11---------"},{"n":"Muhammad Raihan Al-Khan","d":"00---------"},{"n":"Nada Senja Putri Santoso","d":"01---------"},{"n":"Raia Aylakiva Budiman","d":"01---------"},{"n":"Sakina Addhia Nursyarafatna Wibawa","d":"01---------"},{"n":"Shahia Naran Alula Dilan","d":"01---------"},{"n":"Tabina Assadiya Maulidina","d":"01---------"},{"n":"Trihapsari Dewi Rengganis","d":"11---------"},{"n":"Yasmin Asya Kanita","d":"11---------"},{"n":"Zenitra Kayana Kasturi Naim","d":"00---------"}]},{"k":"VII G","t":[{"d":"2026-10-21","n":"Ekspedisi Pemburu Panas","p":0},{"d":"2026-11-26","n":"Quiz Bab 4","p":0},{"d":"2026-11-26","n":"UP Bab 4 Bag. A & C","p":0},{"d":"2026-08-13","n":"Quest Sheet: Navigator Sains","p":1},{"d":"2026-08-13","n":"Quest Sheet: Penyelamat Lab IPA","p":1},{"d":"2026-09-29","n":"ASTS Semester 1","p":1},{"d":"2026-10-02","n":"LKS ASTS","p":1},{"d":"2026-10-02","n":"LKS Bab 1","p":1},{"d":"2026-10-02","n":"LKS Bab 2","p":1},{"d":"2026-10-13","n":"Misi Kalor 1","p":1},{"d":"2026-10-21","n":"Misi Piksel Rahasia","p":1}],"s":[{"n":"Adrian Dwi Cahyadi","d":"111--------"},{"n":"Allana Marinka Noor Sabrina","d":"111--------"},{"n":"Alraafi Adhiyatma Widianto","d":"000--------"},{"n":"Arkha Azzikri Aliyan Gunawan","d":"111--------"},{"n":"Arvin Jinan Pratama","d":"111--------"},{"n":"Aulia Khalifa Sakhi","d":"111--------"},{"n":"Azka Aldric Putra Rusdiyawan","d":"111--------"},{"n":"Cattaleya De Shire","d":"111--------"},{"n":"Fatimah Mustikasukma","d":"111--------"},{"n":"Fauby Guzellik Fahmi","d":"111--------"},{"n":"Gilbran Nauval Dary Abiyyu","d":"011--------"},{"n":"Gusti Raihan Abbasy","d":"111--------"},{"n":"Hadi Syahdan Irsyad","d":"111--------"},{"n":"Jameena Quinn","d":"111--------"},{"n":"Kauna Ayla Nasifa","d":"111--------"},{"n":"Kayla Nadhif Alzena","d":"111--------"},{"n":"Kennika Yudhistira","d":"110--------"},{"n":"Kylie Allya Ayana","d":"111--------"},{"n":"Langit Zayyana Satari","d":"101--------"},{"n":"Maiden Noordhuha Kurniawan","d":"111--------"},{"n":"Milka Syakila Nasitha","d":"100--------"},{"n":"Minwoo Choi","d":"011--------"},{"n":"Muazzam Zufar Zainurdi","d":"000--------"},{"n":"Muhamad Husain Hakim Sofian","d":"011--------"},{"n":"Muhammad Alfatih Yanwar","d":"011--------"},{"n":"Muhammad Azka Rahadian","d":"111--------"},{"n":"Muhammad Farhan Zaki Isamwafi","d":"111--------"},{"n":"Muhammad Zacky Almer","d":"110--------"},{"n":"Raditya Rassya Nandhika","d":"111--------"},{"n":"Shafiyyah Hana Hidayati","d":"111--------"},{"n":"Shylina Sevarani","d":"111--------"},{"n":"Sophia Cyrilla Eleonora","d":"110--------"}]},{"k":"VII H","t":[{"d":"2026-10-21","n":"Lab Kalor Terkunci","p":0},{"d":"2026-10-21","n":"Misi Piksel Rahasia","p":0},{"d":"2026-11-26","n":"LKS Bab 4 (Bag. A & C)","p":0},{"d":"2026-11-26","n":"Quiz Bab 4","p":0},{"d":"2026-08-13","n":"Quest Sheet: Navigator Sains","p":1},{"d":"2026-08-13","n":"Quest Sheet: Penyelamat Lab IPA","p":1},{"d":"2026-09-16","n":"LKS Bab 1","p":1},{"d":"2026-09-16","n":"LKS Bab 2","p":1},{"d":"2026-09-29","n":"ASTS Semester 1","p":1},{"d":"2026-09-30","n":"LKS ASTS","p":1},{"d":"2026-10-13","n":"Misi Kalor 2","p":1}],"s":[{"n":"Abdulaziz Thoriq Hidayat","d":"1111-------"},{"n":"Al Khalifi Sultan Narendra","d":"1010-------"},{"n":"Alya Nurussyahidah","d":"1110-------"},{"n":"Aqueena Ratifairuz Amri","d":"1111-------"},{"n":"Arkananta Pradipta Rishaputra","d":"0000-------"},{"n":"Azka Haikal Firdaus","d":"1001-------"},{"n":"Baswara Mukti","d":"1111-------"},{"n":"Danendra Deffa Hidayat","d":"0001-------"},{"n":"Danesha Syaura Faithra","d":"1000-------"},{"n":"Elysia Reveline","d":"0011-------"},{"n":"Fahlevi Abdillah Dirapermana","d":"1110-------"},{"n":"Faizan Yusuf Alkhawarizmi","d":"1001-------"},{"n":"Farissa Zia Zuniar","d":"1011-------"},{"n":"Friska Ruby Maheswari","d":"0011-------"},{"n":"Hfiy Rizki Aji","d":"0101-------"},{"n":"Jihan Talita Aishaputri","d":"1011-------"},{"n":"Kenzie Alvaro Dzakwan","d":"1111-------"},{"n":"Khaira Avidenaya Kardhita","d":"1110-------"},{"n":"Khayla Almira Maritza Feitsma","d":"0011-------"},{"n":"M. Arganta Rayyandra Satrio","d":"1001-------"},{"n":"Mirza Azka Alfarizi","d":"1011-------"},{"n":"Muhammad Hviy Gurnadi","d":"1111-------"},{"n":"Muhammad Nawaz Faheem","d":"1011-------"},{"n":"Muhammad Thufail Al Djawari","d":"1111-------"},{"n":"Nindya Kirana Putri Kurniawan","d":"1011-------"},{"n":"Pramanaya Zhafran Adhitya","d":"1011-------"},{"n":"Qisya Ameera Hanania Apendi","d":"1111-------"},{"n":"Raditya Sakha Argani","d":"1000-------"},{"n":"Rasyid Shidiq Azizurrohman","d":"1011-------"},{"n":"Sayida Sofiya Amoora","d":"1010-------"},{"n":"Shakira Sophiana Yusuf","d":"1111-------"},{"n":"Syarah Alya Ramadhani","d":"0011-------"}]},{"k":"VII I","t":[{"d":"2026-11-23","n":"Soal Jarak & Perpindahan","p":0},{"d":"2026-11-26","n":"Quiz Bab 4","p":0},{"d":"2026-08-13","n":"Quest Sheet: Navigator Sains","p":1},{"d":"2026-08-13","n":"Quest Sheet: Penyelamat Lab IPA","p":1},{"d":"2026-09-29","n":"ASTS Semester 1","p":1},{"d":"2026-09-30","n":"LKS ASTS","p":1},{"d":"2026-09-30","n":"LKS Bab 1","p":1},{"d":"2026-09-30","n":"LKS Bab 2","p":1},{"d":"2026-10-21","n":"Misi Piksel Rahasia","p":1},{"d":"2026-11-26","n":"LKS Bab 4","p":1}],"s":[{"n":"Adam Arrasyid Jayawardhana","d":"11--------"},{"n":"Alesha Cheverly Wicaksana","d":"11--------"},{"n":"Amira Izzatunnisa","d":"11--------"},{"n":"Bagas Naufal Aryawan","d":"11--------"},{"n":"Cataleya Ciara Putri","d":"11--------"},{"n":"Chavaila Miracle Evelin Janitra","d":"11--------"},{"n":"Danesha Callista Zhafira","d":"11--------"},{"n":"Earlyta Ailen Tirtawan","d":"11--------"},{"n":"Elgio Al Rifman","d":"11--------"},{"n":"Faidha Dwi Rahayu","d":"11--------"},{"n":"Farrel Diemas Ardhana","d":"11--------"},{"n":"Florissa Azka Pratama Putri","d":"11--------"},{"n":"Gayatri Kasyara Rota","d":"11--------"},{"n":"Juno Zhian Arshaq Saftiadi","d":"11--------"},{"n":"Luthfia Alya Azzahra","d":"11--------"},{"n":"Marchell Davinsky","d":"11--------"},{"n":"Muhammad Adha Rahman","d":"11--------"},{"n":"Muhammad Al Vello Reyfansyah","d":"11--------"},{"n":"Muhammad Razfa Aulia Abdillah","d":"00--------"},{"n":"Muhammad Salman Al Farisy","d":"11--------"},{"n":"Muhammad Uwais Ramadhan Marzuki","d":"11--------"},{"n":"Qolbi Shafwan Faeyza","d":"11--------"},{"n":"Rafa Fajria Akbar","d":"11--------"},{"n":"Rafandra Khaizuran Yudistira","d":"11--------"},{"n":"Ratu Shakila Avoline Syuja","d":"11--------"},{"n":"Shakila Ayra Lateef","d":"11--------"},{"n":"Shanala Kania Kussuma","d":"11--------"},{"n":"Shauqi Kamsa Ataulah","d":"11--------"},{"n":"Shidqi Muhammad Razkadian","d":"11--------"},{"n":"Syarifah Ratu Humaira","d":"11--------"},{"n":"Tsaqiif Wilana Gunanegara","d":"11--------"}]},{"k":"VII J","t":[{"d":"2026-10-22","n":"Misi Piksel Rahasia","p":0},{"d":"2026-11-26","n":"LKS Bab 4 (Bag. A & C)","p":0},{"d":"2026-08-13","n":"Quest Sheet: Navigator Sains","p":1},{"d":"2026-08-13","n":"Quest Sheet: Penyelamat Lab IPA","p":1},{"d":"2026-09-29","n":"ASTS Semester 1","p":1},{"d":"2026-10-02","n":"LKS ASTS","p":1},{"d":"2026-10-02","n":"LKS Bab 1","p":1},{"d":"2026-10-02","n":"LKS Bab 2","p":1},{"d":"2026-10-15","n":"Misi Kalor 2","p":1}],"s":[{"n":"Agisya Bintan Farrosiyyah","d":"11-------"},{"n":"Ahmad Ghazy Altamis","d":"11-------"},{"n":"Ainiya Zahra Ratifa","d":"10-------"},{"n":"Alesha Ziva Azzalfa","d":"11-------"},{"n":"Alisha Inara Zahwa","d":"11-------"},{"n":"Anugrah Akmal Sya'bana","d":"11-------"},{"n":"Barra El Ziyad Fauzi","d":"11-------"},{"n":"Bintang Hadinata Sjamnurtiadi","d":"11-------"},{"n":"Emil Danish Adhyasta","d":"11-------"},{"n":"Falisha Zahara","d":"11-------"},{"n":"Gavina Almiera Resi","d":"10-------"},{"n":"Gheisan Salma Damia","d":"11-------"},{"n":"Humaira Shakila Hendarman","d":"11-------"},{"n":"Jihan Saskia Az Zahra","d":"11-------"},{"n":"Kayla Nafisa Rizkya","d":"11-------"},{"n":"Kayla Tatu Maliha Kurnia","d":"11-------"},{"n":"Muhammad Aldric Al-Barr","d":"00-------"},{"n":"Muhammad Riyadh Al Ayyubi Hanjaya","d":"11-------"},{"n":"Muhammad Wavdan Setiawan","d":"10-------"},{"n":"Muhammad Zikhromeo Darrel Zakharia","d":"10-------"},{"n":"Muthia Balkish","d":"10-------"},{"n":"Naufal Radhika Pratama","d":"10-------"},{"n":"Nazirul Asrafi Abian","d":"10-------"},{"n":"Nazril Alfianto","d":"11-------"},{"n":"Rhapis Excelsa Putra Arrafif","d":"10-------"},{"n":"Robi Naushad","d":"11-------"},{"n":"Shannon Pramadhani Putri Januar","d":"10-------"},{"n":"Sokher Bandhanidzi","d":"11-------"},{"n":"Syauqi Abdulrachman Cholik","d":"11-------"},{"n":"Yaala Aflah Rasyahputra","d":"01-------"},{"n":"Yusuf Ibrahim Nur Musthofa","d":"10-------"}]}];
+const BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+const fmt=d=>{const [y,m,dd]=d.split('-');return (+dd)+' '+BL[+m-1]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=k=>k.toLowerCase().replace(/\s+/g,'-');
+const WA='6285862982928';
+const ICON=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>`;
+const wa=msg=>'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+const $=id=>document.getElementById(id);
+let cur=0,only=false,q='';
+const fromHash=()=>{const h=location.hash.slice(1);const i=D.findIndex(c=>slug(c.k)===h);if(i>=0)cur=i};
+const stat=s=>{let a=0,m=0,miss=[];return {s}};
+function info(c,s){const done=[],miss=[];c.t.forEach((t,i)=>{if(s.d[i]==='1')done.push(t);else if(s.d[i]==='0')miss.push(t)});return {done,miss,tot:done.length+miss.length}}
+function tabs(){$('tabs').innerHTML=D.map((c,i)=>`<button class="tab" type="button" data-i="${i}" aria-pressed="${i===cur}">${esc(c.k)}</button>`).join('')}
+function render(){
+  const c=D[cur];
+  const graded=c.t.filter(t=>!t.p).length;
+  const infos=c.s.map(s=>info(c,s));
+  const full=infos.filter(x=>x.miss.length===0).length;
+  const holes=infos.reduce((a,x)=>a+x.miss.length,0);
+  $('figs').innerHTML=[[graded+' / '+c.t.length,'tugas sudah dinilai di KelasGuru'],[full,'siswa lengkap (dari '+c.s.length+')'],[c.s.length-full,'siswa masih ada yang belum'],[holes,'tugas belum dikumpulkan, total sekelas']].map(f=>`<div class="fg"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+  const ql=q.trim().toLowerCase();
+  const match=c.s.map((s,i)=>ql&&s.n.toLowerCase().includes(ql)?i:-1).filter(i=>i>=0);
+  let me='';
+  if(ql){
+    if(match.length===0)me=`<div class="me"><h2>Nama "${esc(q.trim())}" tidak ada di ${esc(c.k)}</h2><p>Coba ketik nama depan saja, atau cek apakah kelasnya sudah benar.</p></div>`;
+    else if(match.length===1){const s=c.s[match[0]],x=infos[match[0]];
+      me=`<div class="me"><h2>${esc(s.n)} · ${esc(c.k)}</h2>`+(x.miss.length?`<p class="miss">Belum dikumpulkan (${x.miss.length}): ${x.miss.map(t=>esc(t.n)).join(', ')}</p>`:`<p class="ok">Semua tugas yang sudah dinilai sudah kamu kumpulkan. Mantap!</p>`)+`<p>Sudah dikumpulkan ${x.done.length} dari ${x.tot} tugas yang dinilai.</p><a class="wa" target="_blank" rel="noopener" href="${esc(wa('Assalamualaikum Pak Devi, saya '+s.n+' dari kelas '+c.k+'. '+(x.miss.length?'Mau tanya soal tugas IPA yang tertulis belum dikumpulkan: '+x.miss.map(t=>t.n).join(', ')+'.':'Mau tanya soal rekap tugas IPA.')))}">${ICON}Tanya Pak Devi soal tugasku</a></div>`}
+    else me=`<div class="me"><h2>${match.length} nama cocok dengan "${esc(q.trim())}"</h2><p>Ketik nama lebih lengkap supaya hasilnya muncul di sini, atau lihat barisnya di tabel.</p></div>`;
+  }
+  $('me').innerHTML=me;
+  $('waTop').href=wa('Assalamualaikum Pak Devi, saya ... dari kelas '+c.k+'. Mau tanya soal rekap tugas IPA.');
+  const head=`<thead><tr><th class="nm" scope="col">Nama siswa</th><th class="sum" scope="col">Sudah</th>${c.t.map((t,i)=>{const n=c.s.filter(s=>s.d[i]==='1').length;return `<th scope="col" class="${t.p?'pend':''}"><small>${fmt(t.d)}</small>${esc(t.n)}${t.p?'<span class="count">belum dinilai</span>':`<span class="count">${n}/${c.s.length}</span>`}</th>`}).join('')}</tr></thead>`;
+  const rows=c.s.map((s,i)=>{const x=infos[i];
+    if(only&&!x.miss.length)return '';
+    if(ql&&!match.includes(i))return '';
+    const cells=[...s.d].map((v,j)=>v==='1'?`<td><i class="s d" title="sudah">✓</i></td>`:v==='0'?`<td><i class="s m" title="belum">belum</i></td>`:`<td class="pc"><i class="s p" title="belum dinilai">–</i></td>`).join('');
+    return `<tr class="${ql&&match.length===1?'hit':''}"><td class="nm"><span class="no">${i+1}</span>${esc(s.n)}</td><td class="sum">${x.done.length}/${x.tot}</td>${cells}</tr>`}).join('');
+  $('grid').innerHTML=head+'<tbody>'+(rows||`<tr><td class="empty" colspan="${c.t.length+2}">${only?'Semua siswa di kelas ini sudah lengkap.':'Tidak ada nama yang cocok.'}</td></tr>`)+'</tbody>';
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===cur));
+}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=+b.dataset.i;history.replaceState(null,'','#'+slug(D[cur].k));render()});
+$('q').addEventListener('input',e=>{q=e.target.value;render()});
+$('only').addEventListener('click',e=>{only=!only;e.currentTarget.setAttribute('aria-pressed',only);e.currentTarget.textContent=only?'Tampilkan semua siswa':'Tampilkan yang belum lengkap';render()});
+window.addEventListener('hashchange',()=>{fromHash();render()});
+fromHash();tabs();render();
+}
+</script>
+</body>
+</html>
